@@ -2,10 +2,12 @@ import tkinter as tk
 from tkinter import messagebox
 import random
 
+# Create the main window
 root = tk.Tk()
 root.title("Arithmetic Quiz")
 root.geometry("400x300")
 
+#Variables to track the quiz state
 level = 1
 score = 0
 q_count = 0
@@ -19,11 +21,13 @@ entry = None
 msg_label = None
 
 
+#Display the difficulty selection screen
 def displayMenu():
     global score, q_count
     score = 0
     q_count = 0
 
+    #Remove old widgets from the window
     for w in root.winfo_children():
         w.destroy()
 
@@ -33,6 +37,7 @@ def displayMenu():
     tk.Button(root, text="3. Advanced", command=lambda: start_game(3)).pack(pady=5)
 
 
+#Reset score and question count, then start the quiz
 def start_game(choice):
     global level, score, q_count
     level = choice
@@ -41,6 +46,7 @@ def start_game(choice):
     make_question()
 
 
+#Pick a random number based on difficulty (1, 2, or 4 digits)
 def randomInt(diff):
     if diff == 1:
         return random.randint(1, 9)
@@ -50,6 +56,7 @@ def randomInt(diff):
         return random.randint(1000, 9999)
 
 
+#Randomly pick addition (+) or subtraction (-)
 def decideOperation():
     if random.randint(1, 2) == 1:
         return "+"
@@ -57,19 +64,23 @@ def decideOperation():
         return "-"
 
 
+#Generate the next question or show results after 10 questions
 def make_question():
     global q_count, tries, n1, n2, op, right_ans
 
+    # Stop after 10 questions
     if q_count == 10:
         displayResults(score)
         return
 
     q_count = q_count + 1
-    tries = 1
+    tries = 1  #Reset attempts for the new question
+
     n1 = randomInt(level)
     n2 = randomInt(level)
     op = decideOperation()
 
+    #Calculate the expected answer
     if op == "+":
         right_ans = n1 + n2
     else:
@@ -78,9 +89,11 @@ def make_question():
     displayProblem(n1, op, n2)
 
 
+#Show the math problem and input box on screen
 def displayProblem(a, sign, b):
     global entry, msg_label
 
+    #Clear previous widgets
     for w in root.winfo_children():
         w.destroy()
 
@@ -88,15 +101,18 @@ def displayProblem(a, sign, b):
     tk.Label(root, text="Score: " + str(score)).pack()
     tk.Label(root, text=str(a) + " " + sign + " " + str(b) + " =", font=("Arial", 16)).pack(pady=15)
 
+    #Box where the user types their answer
     entry = tk.Entry(root)
     entry.pack(pady=5)
 
     tk.Button(root, text="Submit", command=check_guess).pack(pady=10)
 
+    # Label for feedback messages
     msg_label = tk.Label(root, text="")
     msg_label.pack()
 
 
+#Return True if the user's guess matches the right answer
 def isCorrect(guess, answer):
     if guess == answer:
         return True
@@ -104,17 +120,21 @@ def isCorrect(guess, answer):
         return False
 
 
+#Check the submitted answer and update score or attempts
 def check_guess():
     global score, tries
 
     text = entry.get()
+
+    # Make sure the input is a valid integer (including negative numbers)
     if text == "" or not text.lstrip("-").isdigit():
-        msg_label.config(text="Enter a number.")
+        msg_label.config(text="Please enter a whole number.")
         return
 
     guess = int(text)
 
     if isCorrect(guess, right_ans):
+        # Award 10 points on first try, 5 points on second try
         if tries == 1:
             score = score + 10
             messagebox.showinfo("Result", "Correct! +10 points")
@@ -123,6 +143,7 @@ def check_guess():
             messagebox.showinfo("Result", "Correct! +5 points")
         make_question()
     else:
+        # Give one more chance if this was the first attempt
         if tries == 1:
             tries = 2
             entry.delete(0, tk.END)
@@ -132,10 +153,12 @@ def check_guess():
             make_question()
 
 
+#Show final score, grade rank, and replay/exit buttons
 def displayResults(final_score):
     for w in root.winfo_children():
         w.destroy()
 
+    #Determine letter grade from score out of 100
     if final_score > 90:
         grade = "A+"
     elif final_score >= 80:
@@ -157,5 +180,6 @@ def displayResults(final_score):
     tk.Button(root, text="Quit", command=root.quit).pack(pady=5)
 
 
+#Start the program at the difficulty menu
 displayMenu()
 root.mainloop()
