@@ -32,9 +32,9 @@ def displayMenu():
         w.destroy()
 
     tk.Label(root, text="DIFFICULTY LEVEL", font=("Arial", 14)).pack(pady=15)
-    tk.Button(root, text="1. Easy", command=lambda: start_game(1)).pack(pady=5)
-    tk.Button(root, text="2. Moderate", command=lambda: start_game(2)).pack(pady=5)
-    tk.Button(root, text="3. Advanced", command=lambda: start_game(3)).pack(pady=5)
+    tk.Button(root, text="1. Easy", command=lambda: start_game(1), bg="lightgreen").pack(pady=5)
+    tk.Button(root, text="2. Moderate", command=lambda: start_game(2), bg="lightyellow").pack(pady=5)
+    tk.Button(root, text="3. Advanced", command=lambda: start_game(3), bg="lightcoral").pack(pady=5)
 
 
 #Reset score and question count, then start the quiz
@@ -105,7 +105,7 @@ def displayProblem(a, sign, b):
     entry = tk.Entry(root)
     entry.pack(pady=5)
 
-    tk.Button(root, text="Submit", command=check_guess).pack(pady=10)
+    tk.Button(root, text="Submit", command=check_guess, bg="lightpink").pack(pady=10)
 
     # Label for feedback messages
     msg_label = tk.Label(root, text="")
@@ -175,7 +175,7 @@ def displayResults(final_score):
     tk.Label(root, text="Final Score: " + str(final_score) + "/100").pack(pady=5)
     tk.Label(root, text="Grade: " + grade).pack(pady=5)
 
-    tk.Button(root, text="Play Again", command=displayMenu).pack(pady=10)
+    tk.Button(root, text="Play Again", command=displayMenu, bg="lightgreen").pack(pady=10)
     tk.Button(root, text="Quit", command=root.quit).pack(pady=5)
 
 
