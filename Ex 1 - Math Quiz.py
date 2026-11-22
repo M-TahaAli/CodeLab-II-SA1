@@ -119,7 +119,6 @@ def isCorrect(guess, answer):
     else:
         return False
 
-
 #Check the submitted answer and update score or attempts
 def check_guess():
     global score, tries
