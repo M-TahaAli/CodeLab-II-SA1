@@ -6,6 +6,7 @@ import random
 root = tk.Tk()
 root.title("Arithmetic Quiz")
 root.geometry("400x300")
+root.configure(bg="lightblue")
 
 #Variables to track the quiz state
 level = 1
@@ -31,7 +32,7 @@ def displayMenu():
     for w in root.winfo_children():
         w.destroy()
 
-    tk.Label(root, text="DIFFICULTY LEVEL", font=("Arial", 14)).pack(pady=15)
+    tk.Label(root, text="DIFFICULTY LEVEL", font=("Arial", 14), bg="lightblue").pack(pady=15)
     tk.Button(root, text="1. Easy", command=lambda: start_game(1), bg="lightgreen").pack(pady=5)
     tk.Button(root, text="2. Moderate", command=lambda: start_game(2), bg="lightyellow").pack(pady=5)
     tk.Button(root, text="3. Advanced", command=lambda: start_game(3), bg="lightcoral").pack(pady=5)
@@ -97,9 +98,9 @@ def displayProblem(a, sign, b):
     for w in root.winfo_children():
         w.destroy()
 
-    tk.Label(root, text="Question " + str(q_count) + " of 10").pack()
-    tk.Label(root, text="Score: " + str(score)).pack()
-    tk.Label(root, text=str(a) + " " + sign + " " + str(b) + " =", font=("Arial", 16)).pack(pady=15)
+    tk.Label(root, text="Question " + str(q_count) + " of 10", bg="lightblue").pack()
+    tk.Label(root, text="Score: " + str(score), bg="lightblue").pack()
+    tk.Label(root, text=str(a) + " " + sign + " " + str(b) + " =", font=("Arial", 16), bg="lightblue").pack(pady=15)
 
     #Box where the user types their answer
     entry = tk.Entry(root)
@@ -108,7 +109,7 @@ def displayProblem(a, sign, b):
     tk.Button(root, text="Submit", command=check_guess, bg="lightpink").pack(pady=10)
 
     # Label for feedback messages
-    msg_label = tk.Label(root, text="")
+    msg_label = tk.Label(root, text="", bg="lightblue")
     msg_label.pack()
 
 
